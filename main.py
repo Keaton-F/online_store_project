@@ -7,7 +7,7 @@ serverPort = 8080
 class MyServer(BaseHTTPRequestHandler):
     """Обработчик входящих запросов от клиентов."""
 
-    def do_GET(self):
+    def do_GET(self) -> None:
         """Обработка входящих GET-запросов."""
         self.send_response(200)
         self.send_header("Content-type", "text/html")
@@ -15,6 +15,18 @@ class MyServer(BaseHTTPRequestHandler):
 
         with open("templates/contacts.html", "rb") as file:
             self.wfile.write(file.read())
+
+    def do_POST(self) -> None:
+        """Метод для обработки входящих POST-запросов."""
+        content_length = int(self.headers["Content-Length"])
+        post_data = self.rfile.read(content_length)
+
+        print(post_data.decode("utf-8"))
+
+        self.send_response(200)
+        self.send_header("Content-type", "text/html")
+        self.end_headers()
+        self.wfile.write(b"POST request received")
 
 
 if __name__ == "__main__":
